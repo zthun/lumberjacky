@@ -1,6 +1,6 @@
 {
   "name": "@zthun/lumberjacky-sentry",
-  "version": "4.0.12",
+  "version": "4.0.13",
   "description": "A standard lumberjacky log interface to interact with sentry.",
   "author": "Anthony Bonta",
   "license": "MIT",
@@ -32,7 +32,7 @@
   },
   "dependencies": {
     "@sentry/core": "^11.20.0",
-    "@zthun/lumberjacky-log": "^4.0.12"
+    "@zthun/lumberjacky-log": "^4.0.13"
   },
   "devDependencies": {
     "@zthun/janitor-ts-config": "^21.2.8",
