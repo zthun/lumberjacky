@@ -3,26 +3,27 @@ import type { IZLogEntry, IZLogger } from "@zthun/lumberjacky-log";
 import { ZLogLevel } from "@zthun/lumberjacky-log";
 
 /**
- * Represents the logger for nestjs.
+ * Adapts Lumberjacky entries to the NestJS logger.
  *
- * You will import this through the {@link ZLoggerModule} object.
- *
- * You can use this in conjunction with the {@link @zthun/lumberjacky-log!ZLoggerContext} object.
+ * Use {@link ZLoggerModule} to inject this logger. Wrap it with
+ * {@link @zthun/lumberjacky-log!ZLoggerContext} to supply a default context.
  *
  *
  * @example
  *
  * ```ts
- * import { Injectable, Inject } from '@nestjs/common';
- * import { LoggerToken } from '@zthun/lumberjacky-nest';
+ * import { Inject, Injectable } from "@nestjs/common";
+ * import type { IZLogger } from "@zthun/lumberjacky-log";
+ * import { ZLoggerContext } from "@zthun/lumberjacky-log";
+ * import { ZLoggerToken } from "@zthun/lumberjacky-nest";
  *
- * @Injectable
- * public class MyService {
- *     private _logger: IZLogger;
+ * @Injectable()
+ * export class MyService {
+ *   private readonly logger: IZLogger;
  *
- *     public constructor(@Inject(LoggerToken) logger: IZLogger) {
- *         this._logger = new ZLoggerContext('MyService', logger);
- *     }
+ *   constructor(@Inject(ZLoggerToken) logger: IZLogger) {
+ *     this.logger = new ZLoggerContext("MyService", logger);
+ *   }
  * }
  * ```
  */
@@ -38,6 +39,12 @@ export class ZLoggerNest implements IZLogger {
       [ZLogLevel.WARNING]: (l, e) => l.warn(e.message, e.context),
     };
 
+  /**
+   * Forwards the message and context to the NestJS method for the severity.
+   *
+   * @param entry -
+   *        The entry to forward.
+   */
   public log(entry: IZLogEntry): void {
     this._levelMap[entry.level](this._logger, entry);
   }

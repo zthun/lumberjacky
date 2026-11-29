@@ -4,7 +4,7 @@ import { Module } from "@nestjs/common";
 import { ZLoggerNest } from "./logger-nest.mjs";
 
 /**
- * The symbol to use with nestjs inject to add a lumberjacky logger to your service.
+ * The injection token for the default Lumberjacky logger in a NestJS module.
  */
 export const ZLoggerToken = Symbol();
 
@@ -14,18 +14,19 @@ const ZLoggerProvider: Provider = {
 };
 
 /**
- * This is the main entrypoint module that injects a default implementation of the logger.
+ * Provides the default logger under {@link ZLoggerToken} and also exports
+ * {@link ZLoggerNest} for direct injection.
  *
  * @example
  *
  * ```ts
- * import { Module } from '@nestjs/common';
- * import { ZLoggerModule} from '@zthun/lumberjacky-nest';
+ * import { Module } from "@nestjs/common";
+ * import { ZLoggerModule } from "@zthun/lumberjacky-nest";
  *
  * @Module({
- *  imports: [ZLoggerModule]
+ *   imports: [ZLoggerModule],
  * })
- * export class MyModule{ }
+ * export class MyModule {}
  * ```
  */
 @Module({

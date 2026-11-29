@@ -1,15 +1,11 @@
 import type { IZLogEntry } from "../log-entry/log-entry.mjs";
 
 /**
- * Represents a service that manages log entries.
- *
- * Logging is a fire and forget operation.  If it fails,
- * you move on.  Logging should never stop the operation of an
- * app.
+ * A destination for log entries. Implement this interface to add a destination.
  */
 export interface IZLogger {
   /**
-   * Inserts a log entry.
+   * Passes an entry to the destination.
    *
    * @param entry -
    *        The log entry.

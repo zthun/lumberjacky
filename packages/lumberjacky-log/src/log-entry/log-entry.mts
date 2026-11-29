@@ -1,43 +1,24 @@
 /**
- * The log level.
+ * Severity of a log entry, from most to least severe.
  */
 export enum ZLogLevel {
   /**
-   * A fatal error.
-   *
-   * Someone's pager is going off at 2:00 in the
-   * morning because the nuclear codes have gone off
-   * and missiles have been launched.
+   * A fatal condition that requires immediate attention.
    */
   CATASTROPHE = 0,
 
   /**
-   * A normal error that cause usually be recovered from.
-   *
-   * May require a fire being put out or some immediate
-   * response, but it is not world ending.
+   * An operation failed.
    */
   ERROR = 1,
 
   /**
-   * Nothing is really wrong.
-   *
-   * Should probably not be ignored and
-   * action should be taken, but it's not
-   * serious enough to call the fire
-   * department.
+   * A potential problem that may need attention.
    */
   WARNING = 2,
 
   /**
-   * Some information that's good to know.
-   *
-   * Analytic logs are in this zone and general
-   * information goes in this zone.  Debug as
-   * well, goes into this zone.
-   *
-   * It is normally best to avoid this log level
-   * unless it's really important to display.
+   * Informational output, such as a status update.
    */
   INFO = 3,
 }
@@ -47,20 +28,17 @@ export enum ZLogLevel {
  */
 export interface IZLogEntry {
   /**
-   * The log context.
-   *
-   * This will usually be a friendly name of a function
-   * or class where this log took place.
+   * An optional label for the component that produced the entry.
    */
   context?: string;
 
   /**
-   * The log level.
+   * The severity of the entry.
    */
   level: ZLogLevel;
 
   /**
-   * The creation of this entry.
+   * When the entry was created, as a Date or a string.
    */
   created: Date | string;
 
@@ -71,13 +49,16 @@ export interface IZLogEntry {
 }
 
 /**
- * Represents a builder for a log entry
+ * Builds log entries with chainable setters.
  */
 export class ZLogEntryBuilder {
   private _entry: IZLogEntry;
 
   /**
    * Initializes a new instance of this object.
+   *
+   * The initial entry has ERROR severity, an empty message, and the current
+   * time as an ISO string.
    */
   public constructor() {
     this._entry = {
@@ -91,10 +72,10 @@ export class ZLogEntryBuilder {
    * Sets the log level.
    *
    * @param level -
-   *        The log level.
+   *        The severity of the entry.
    *
    * @returns
-   *        This object.
+   *        This builder for chaining.
    */
   public level(level: ZLogLevel) {
     this._entry.level = level;
@@ -102,34 +83,34 @@ export class ZLogEntryBuilder {
   }
 
   /**
-   * Sets the log level to catastrophe.
+   * Sets the severity to CATASTROPHE.
    *
    * @returns
-   *        This object.
+   *        This builder for chaining.
    */
   public catastrophe = this.level.bind(this, ZLogLevel.CATASTROPHE);
 
   /**
-   * Sets the log level to error.
+   * Sets the severity to ERROR.
    *
    * @returns
-   *        This object.
+   *        This builder for chaining.
    */
   public error = this.level.bind(this, ZLogLevel.ERROR);
 
   /**
-   * Sets the log level to warning.
+   * Sets the severity to WARNING.
    *
    * @returns
-   *        This object.
+   *        This builder for chaining.
    */
   public warning = this.level.bind(this, ZLogLevel.WARNING);
 
   /**
-   * Sets the log level to info.
+   * Sets the severity to INFO.
    *
    * @returns
-   *        This object.
+   *        This builder for chaining.
    */
   public info = this.level.bind(this, ZLogLevel.INFO);
 
@@ -137,10 +118,10 @@ export class ZLogEntryBuilder {
    * Sets the context of the entry.
    *
    * @param ctx -
-   *        The entry context.
+   *        The context label, or undefined to clear it.
    *
    * @returns
-   *        This object.
+   *        This builder for chaining.
    */
   public context(ctx: string | undefined): this {
     this._entry.context = ctx;
@@ -154,7 +135,7 @@ export class ZLogEntryBuilder {
    *        The message to log.
    *
    * @returns
-   *        This object.
+   *        This builder for chaining.
    */
   public message(msg: string): this {
     this._entry.message = msg;
@@ -162,13 +143,13 @@ export class ZLogEntryBuilder {
   }
 
   /**
-   * Copies the other entry into the current entry.
+   * Replaces the current entry with a structured clone of another entry.
    *
    * @param other -
    *        The entry to copy.
    *
    * @returns
-   *        This object.
+   *        This builder for chaining.
    */
   public copy(other: IZLogEntry): this {
     this._entry = structuredClone(other);
@@ -176,7 +157,7 @@ export class ZLogEntryBuilder {
   }
 
   /**
-   * Returns a copy of the built log entry.
+   * Returns a shallow copy of the current entry.
    *
    * @returns
    *        The built log entry.

@@ -3,9 +3,10 @@ import { ZLogLevel } from "../log-entry/log-entry.mjs";
 import type { IZLogger } from "./logger.mjs";
 
 /**
- * Represents a logger that logs to the console.
+ * Writes timestamped entries to a supplied console.
  */
 export class ZLoggerConsole implements IZLogger {
+  /** The marker inserted before a catastrophe message. */
   public static readonly FATAL = "!!FATAL!!";
   private _logFnMap: any;
 
@@ -24,10 +25,11 @@ export class ZLoggerConsole implements IZLogger {
   }
 
   /**
-   * Logs the entry to the console.
+   * Writes info entries with `console.log`, warnings with `console.warn`,
+   * and errors and catastrophes with `console.error`.
    *
    * @param entry -
-   *        The entry to log.
+   *        The entry whose creation timestamp, severity, and message are used.
    */
   public log(entry: IZLogEntry): void {
     const fn =

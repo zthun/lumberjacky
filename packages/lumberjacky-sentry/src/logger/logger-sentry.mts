@@ -3,7 +3,7 @@ import type { IZLogEntry, IZLogger } from "@zthun/lumberjacky-log";
 import { ZLogLevel } from "@zthun/lumberjacky-log";
 
 /**
- * A logger that logs to sentry (https://sentry.io)
+ * Captures Lumberjacky entries as Sentry events.
  */
 export class ZLoggerSentry implements IZLogger {
   private static readonly SeverityMap: Record<ZLogLevel, SeverityLevel> =
@@ -18,10 +18,17 @@ export class ZLoggerSentry implements IZLogger {
    * Initializes a new instance of this object.
    *
    * @param _client -
-   *        The sentry client to log to.
+   *        The configured Sentry client that receives events.
    */
   public constructor(private _client: Client) {}
 
+  /**
+   * Captures an event with the message, mapped severity, and context in
+   * `extra.context`. Sentry assigns the event timestamp.
+   *
+   * @param entry -
+   *        The entry to capture.
+   */
   public log(entry: IZLogEntry): void {
     this._client.captureEvent({
       message: entry.message,
