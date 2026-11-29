@@ -13,6 +13,10 @@ npm install @zthun/lumberjacky-log
 yarn add @zthun/lumberjacky-log
 ```
 
+The package works in Node.js and browsers. Building entries with
+`ZLogEntryBuilder.copy()` or using `ZLoggerContext` requires a runtime with
+`structuredClone`.
+
 ## Loggers
 
 The package includes four loggers that implement `IZLogger`:
@@ -49,3 +53,10 @@ Log entries contain a message, a level, a creation timestamp, and an optional
 context. The builder defaults to the `ERROR` level, an empty message, and the
 current timestamp as an ISO string. Use `info()`, `warning()`, `error()`, or
 `catastrophe()` to set the level.
+
+## API reference
+
+- [Log entries](./src/log-entry/README.md) covers entry fields, severity, and
+  the builder.
+- [Loggers](./src/logger/README.md) covers the destination interface and
+  built-in loggers.

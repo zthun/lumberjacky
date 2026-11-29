@@ -14,6 +14,9 @@ npm install @zthun/lumberjacky-nest @zthun/lumberjacky-log
 yarn add @zthun/lumberjacky-nest @zthun/lumberjacky-log
 ```
 
+The adapter runs in Node.js and declares `@nestjs/common` with the peer range
+`>11 <13`.
+
 ## Usage
 
 Import `ZLoggerModule` into your module and inject `ZLoggerToken` into your
@@ -55,3 +58,6 @@ export class MyModule {}
 forwards each entry's message and context, mapping `CATASTROPHE`, `ERROR`,
 `WARNING`, and `INFO` to the NestJS logger's `fatal`, `error`, `warn`, and `log`
 methods, respectively.
+
+See the [NestJS logger API reference](./src/logger/README.md) for the module,
+injection token, and adapter exports.

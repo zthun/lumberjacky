@@ -14,6 +14,10 @@ npm install @zthun/lumberjacky-sentry @zthun/lumberjacky-log
 yarn add @zthun/lumberjacky-sentry @zthun/lumberjacky-log
 ```
 
+The adapter is built for Node.js and expects a configured Sentry client. Its
+manifest declares `@sentry/core` `^11.20.0` as a dependency and `^10.0.0` as an
+optional peer dependency.
+
 ## Usage
 
 Pass a configured Sentry `Client` to `ZLoggerSentry`. The following function
@@ -40,3 +44,6 @@ The adapter calls the client's `captureEvent` method with the entry's message,
 the mapped severity, and the context in `extra.context`. It maps `CATASTROPHE`,
 `ERROR`, `WARNING`, and `INFO` to Sentry's `fatal`, `error`, `warning`, and
 `info` levels, respectively. It does not forward the entry's creation timestamp.
+
+See the [Sentry logger API reference](./src/logger/README.md) for the adapter
+export and event fields.
