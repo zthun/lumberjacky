@@ -1,0 +1,61 @@
+variables:
+  - &docker-build
+    image: docker:cli
+    environment:
+      DOCKER_BUILDKIT: "1"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+
+when:
+  event: [push, pull_request]
+
+steps:
+  - name: setup
+    depends_on: []
+    <<: *docker-build
+    commands:
+      - docker build --target setup --progress=plain .
+
+  - name: check
+    depends_on: [setup]
+    <<: *docker-build
+    commands:
+      - docker build --target check --progress=plain .
+
+  - name: analyze
+    depends_on: [setup]
+    <<: *docker-build
+    commands:
+      - docker build --target analyze --progress=plain .
+
+  - name: test
+    depends_on: [setup]
+    <<: *docker-build
+    commands:
+      - docker build --target test --progress=plain .
+
+  - name: build
+    depends_on: [setup]
+    <<: *docker-build
+    commands:
+      - docker build --target build --progress=plain .
+
+  - name: release
+    depends_on: [check, analyze, test, build]
+    when:
+      event: push
+      branch: latest
+    <<: *docker-build
+    environment:
+      CIRCLE_TOKEN:
+        from_secret: CIRCLE_TOKEN
+    commands:
+      - apk add --no-cache curl
+      - |
+        response=$(curl --silent --show-error --fail \
+          --request POST \
+          --header "Circle-Token: $${CIRCLE_TOKEN}" \
+          --header "Content-Type: application/json" \
+          --data '{"branch": "latest"}' \
+          "https://circleci.com/api/v2/project/gh/zthun/lumberjacky/pipeline")
+        echo "Triggered CircleCI pipeline: $${response}"
