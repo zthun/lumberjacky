@@ -31,12 +31,12 @@
     "rxjs": "^7.8.2"
   },
   "devDependencies": {
-    "@nestjs/common": "^12.7.4",
-    "@nestjs/core": "^12.7.4",
-    "@nestjs/platform-express": "^12.7.4",
-    "@nestjs/testing": "^12.7.4",
+    "@nestjs/common": "^12.7.6",
+    "@nestjs/core": "^12.7.6",
+    "@nestjs/platform-express": "^12.7.6",
+    "@nestjs/testing": "^12.7.6",
     "@zthun/janitor-ts-config": "^21.2.8",
-    "@zthun/janitor-vite": "^21.2.10",
+    "@zthun/janitor-vite": "^21.2.13",
     "typescript": "^6.0.3",
     "vite": "^8.4.5",
     "vitest": "^5.1.2",
