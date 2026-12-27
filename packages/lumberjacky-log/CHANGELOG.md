@@ -3,6 +3,10 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [4.0.17](https://github.com/zthun/lumberjacky/compare/v4.0.16...v4.0.17) (2026-12-27)
+
+**Note:** Version bump only for package @zthun/lumberjacky-log
+
 ## [4.0.16](https://github.com/zthun/lumberjacky/compare/v4.0.15...v4.0.16) (2026-12-25)
 
 **Note:** Version bump only for package @zthun/lumberjacky-log
